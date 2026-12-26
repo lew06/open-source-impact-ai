@@ -6,30 +6,36 @@ An open-source project to help developers, maintainers and funding organisations
 
 Popularity alone is not a reliable measure of impact. A small library may be essential infrastructure for many other projects. This tool aims to surface those dependencies and identify valuable but overlooked open-source work.
 
-## Planned features
+## Quick start
 
-- GitHub repository activity: stars, forks, contributors, releases and issue activity.
-- Package adoption: download trends from registries such as PyPI and npm.
-- Dependency analysis: identify downstream projects where reliable data is available.
-- Ecosystem research: compare alternatives and investigate underserved needs.
-- Evidence-backed impact reports and visualisations, with source links and clear limitations.
+The first Python prototype is available in [impact.py](impact.py). It requires Python 3.10 or later and internet access; no packages or API key are required. From a terminal, run:
+
+```bash
+git clone https://github.com/lew06/open-source-impact-ai.git
+cd open-source-impact-ai
+python impact.py numpy/numpy
+```
+
+Replace the repository name with any public GitHub repository, or use its HTTPS URL. Add `--days 30` for a different activity window or `--json` for structured output.
+
+The report includes stars, forks, watchers, open issues and pull requests, last push, licence, recent default-branch commits and linked commit authors. It includes source URLs, limitations and rule-based observations. Activity collection is capped at 300 commits; incomplete counts are labelled. Public GitHub API rate limits apply.
 
 ## Development roadmap
 
-- [ ] Build a Python prototype for collecting public GitHub repository metrics.
-- [ ] Add package registry statistics.
+- [x] Build a Python prototype for collecting public GitHub repository metrics.
+- [ ] Add package registry statistics (PyPI and npm download trends).
 - [ ] Explore dependency data sources and coverage limitations.
 - [ ] Develop AI-assisted summaries and ecosystem comparisons.
 - [ ] Create an interactive dashboard and exportable reports.
-- [ ] Add tests, documentation and contribution guidelines.
+- [ ] Add automated tests, documentation and contribution guidelines.
 
 ## Responsible analysis
 
-AI-generated findings will be checked against primary sources. Download counts are not unique users, and missing dependency data should not be treated as zero. API keys must be kept out of source control.
+AI-generated findings will be checked against primary sources. Download counts are not unique users, and missing dependency data should not be treated as zero. Stars and forks do not establish actual usage. API keys must be kept out of source control.
 
 ## Project status
 
-Early planning and development. Features listed above are proposed, not yet implemented.
+Early prototype: GitHub data collection and text/JSON reporting are implemented. Downloads, downstream dependencies, ecosystem research, AI integration and a dashboard are planned, not yet implemented. The current prototype does not generate an overall impact score.
 
 ## Licence
 
